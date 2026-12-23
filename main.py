@@ -1,7 +1,7 @@
 import requests
 import pandas
 
-country = input("Enter place name: ")
+country = "hyderabad" #input("Enter place name: ")
 
 geocoding_url = "https://geocoding-api.open-meteo.com/v1/search"
 geocoding_params = {
@@ -22,12 +22,16 @@ params = {
 	"end_date": "2026-12-22",
 }
 
-req = requests.get(url=url,params=params)
+response = requests.get(url=url,json=params)
+print(response.status_code)
+print(response.raise_for_status())
 
-data = req.json()['hourly']
+data = response.json()['hourly']
 df = pandas.DataFrame(data)
 print(df)
 print(df.columns)
 
 
-print(req.status_code)
+print(response.status_code)
+
+print(type(response))
