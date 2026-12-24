@@ -1,5 +1,6 @@
 import requests
-import pandas
+import pandas 
+from datetime import date, timedelta
 
 country = "hyderabad" #input("Enter place name: ")
 
@@ -14,15 +15,20 @@ place_data = geocoding_req.json()['results'][0]
 print(place_data)
 
 url = "https://api.open-meteo.com/v1/forecast"
+
+headers = {
+    "Accept": "application/json",
+}
+
 params = {
     "latitude": place_data['latitude'],
     "longitude":place_data['longitude'],
     "hourly": ["temperature_2m", "relative_humidity_2m", "precipitation"],
-    "start_date": "2026-12-20",
-	"end_date": "2026-12-22",
+    "start_date": date.today() - timedelta(days=1),
+	"end_date": date.today() + timedelta(days=1),
 }
 
-response = requests.get(url=url,json=params)
+response = requests.get(url=url,params=params,headers=headers)
 print(response.status_code)
 print(response.raise_for_status())
 
@@ -34,4 +40,4 @@ print(df.columns)
 
 print(response.status_code)
 
-print(type(response))
+print(response.request.headers)
